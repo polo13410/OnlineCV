@@ -216,6 +216,7 @@ export const content: CVDataContent[] = [
           icon: 'assets/pictures/experiences/quanthome.svg',
           iconDark: 'invert',
           dateFrom: '2024-10',
+          dateTo: '2026-11',
           skills: [
             'typescript',
             'nodejs',
@@ -596,6 +597,7 @@ export const content: CVDataContent[] = [
           icon: 'assets/pictures/experiences/quanthome.svg',
           iconDark: 'invert',
           dateFrom: '2024-10',
+          dateTo: '2026-11',
           skills: [
             'typescript',
             'nodejs',
