@@ -6,7 +6,7 @@ export const content: CVDataContent[] = [
       name: 'Paul',
       surname: 'Pera',
       //  : the title can only wrap right after the "·"
-      title: 'Lead Software Engineer & Architect · IA, Web & Cloud',
+      title: 'AI Engineer & Tech Lead Full-Stack\u00a0· Node.js,\u00a0TypeScript\u00a0&\u00a0LLM',
       phone: '+41 76 699 42 12',
       mail: 'contact@paulpera.ch',
     },
@@ -205,7 +205,7 @@ export const content: CVDataContent[] = [
       },
     ],
     profile:
-      "Développeur full-stack orienté produit, je suis capable de prendre en charge l'ensemble d'un projet, de l'architecture cloud jusqu'à la mise en production. Je conçois, développe et déploie des applications web modernes et scalables, avec une forte expertise en React, Node.js, PostgreSQL, Docker et architectures cloud (AWS, serverless), et une forte appétence pour l'automatisation et les systèmes IA modernes (agents, MCP, RAG). Mon approche reste pragmatique : code propre, systèmes maintenables et valeur métier concrète.",
+      "AI Engineer et Tech Lead full-stack, j'intègre des LLM au cœur de produits existants pour les rendre plus utiles, avec Node.js et TypeScript, de l'architecture cloud jusqu'à la mise en production. Chez Quanthome, j'ai conçu Quanthome AI, un analyste IA conversationnel connecté aux données immobilières de toute la Suisse via des agents, du tool calling et un serveur MCP. Je prends en charge l'ensemble d'un projet : backend Node.js/NestJS et PostgreSQL, front React, infrastructure GCP/AWS avec Terraform et CI/CD. Mon approche reste pragmatique : code propre, systèmes maintenables et valeur métier concrète.",
     experiences: {
       pro: [
         {
@@ -387,7 +387,7 @@ export const content: CVDataContent[] = [
       name: 'Paul',
       surname: 'Pera',
       //  : the title can only wrap right after the "·"
-      title: 'Lead Software Engineer & Architect · AI, Web & Cloud',
+      title: 'AI Engineer & Full-Stack Tech Lead\u00a0· Node.js,\u00a0TypeScript\u00a0&\u00a0LLMs',
       phone: '+41 76 699 42 12',
       mail: 'contact@paulpera.ch',
     },
@@ -586,7 +586,7 @@ export const content: CVDataContent[] = [
       },
     ],
     profile:
-      'Product-oriented full-stack developer, I can take ownership of an entire project, from cloud architecture to production deployment. I design, develop and deploy modern, scalable web applications, with strong expertise in React, Node.js, PostgreSQL, Docker and cloud architectures (AWS, serverless), and a strong appetite for automation and modern AI systems (agents, MCP, RAG). My approach stays pragmatic: clean code, maintainable systems and concrete business value.',
+      "AI Engineer and full-stack Tech Lead, I integrate LLMs into existing products to make them more useful, using Node.js and TypeScript, from cloud architecture to production. At Quanthome, I built Quanthome AI, a conversational AI analyst connected to real estate data across Switzerland through agents, tool calling and an MCP server. I take ownership of entire projects: Node.js/NestJS and PostgreSQL backends, React front-ends, GCP/AWS infrastructure with Terraform and CI/CD. My approach stays pragmatic: clean code, maintainable systems and concrete business value.",
     experiences: {
       pro: [
         {
