@@ -1,4 +1,22 @@
+const { createHash } = require('node:crypto');
+const { connectLambda, getStore } = require('@netlify/blobs');
 const { corsHeaders } = require('./lib/cors');
+
+// Spotify may rotate the refresh token on refresh, which kills the old one, so the
+// latest token is kept in Netlify Blobs. It is tied to a hash of the env token: after
+// a manual re-auth (new SPOTIFY_REFRESH_TOKEN), the stale stored one is ignored.
+const envHash = (token) => createHash('sha256').update(token).digest('hex');
+
+async function loadRefreshToken(event, envToken) {
+  try {
+    connectLambda(event);
+    const store = getStore('spotify');
+    const saved = await store.get('refresh-token', { type: 'json' });
+    return { store, token: saved?.envHash === envHash(envToken) ? saved.token : envToken };
+  } catch {
+    return { store: null, token: envToken }; // Blobs unavailable (e.g. local run): env only
+  }
+}
 
 exports.handler = async (event) => {
   const CORS_HEADERS = corsHeaders(event);
@@ -33,6 +51,7 @@ exports.handler = async (event) => {
   }
 
   try {
+    const { store, token: refreshToken } = await loadRefreshToken(event, SPOTIFY_REFRESH_TOKEN);
     const tokenRes = await fetch('https://accounts.spotify.com/api/token', {
       method: 'POST',
       headers: {
@@ -41,11 +60,14 @@ exports.handler = async (event) => {
       },
       body: new URLSearchParams({
         grant_type: 'refresh_token',
-        refresh_token: SPOTIFY_REFRESH_TOKEN,
+        refresh_token: refreshToken,
       }),
     });
 
     if (!tokenRes.ok) {
+      // invalid_grant = refresh token expired (180 days) or revoked: re-run scripts/spotify-auth.mjs
+      const { error } = await tokenRes.json().catch(() => ({}));
+      console.error(`Spotify token refresh failed: ${tokenRes.status} ${error ?? ''}`);
       return {
         statusCode: 502,
         headers: CORS_HEADERS,
@@ -53,7 +75,10 @@ exports.handler = async (event) => {
       };
     }
 
-    const { access_token } = await tokenRes.json();
+    const { access_token, refresh_token: rotated } = await tokenRes.json();
+    if (rotated && rotated !== refreshToken && store) {
+      await store.setJSON('refresh-token', { envHash: envHash(SPOTIFY_REFRESH_TOKEN), token: rotated });
+    }
 
     const apiUrl =
       timeRange === 'liked'
@@ -65,6 +90,7 @@ exports.handler = async (event) => {
     });
 
     if (!tracksRes.ok) {
+      console.error(`Spotify API error: ${tracksRes.status} on ${apiUrl}`);
       return {
         statusCode: 502,
         headers: CORS_HEADERS,
