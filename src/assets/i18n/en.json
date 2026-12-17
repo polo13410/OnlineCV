@@ -141,5 +141,8 @@
   },
   "BUILD": {
     "UPDATED": "updated"
+  },
+  "PRINT": {
+    "PROFILE": "Profile"
   }
 }

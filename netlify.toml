@@ -1,9 +1,11 @@
 [build]
-  command = "npm run build"
+  # Chromium prints the CV PDFs (scripts/build-pdf.mjs); kept in node_modules so Netlify caches it
+  command = "npx playwright install chromium --only-shell && npm run build"
   publish = "dist/online-cv"
 
 [build.environment]
   NODE_VERSION = "26"
+  PLAYWRIGHT_BROWSERS_PATH = "0"
 
 [functions]
   directory = "netlify/functions"

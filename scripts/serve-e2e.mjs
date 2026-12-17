@@ -1,4 +1,4 @@
-// Serve the production output, including Angular route fallbacks, without Netlify secrets.
+// Serve the production output (used by e2e and scripts/build-pdf.mjs), including Angular route fallbacks, without Netlify secrets.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';

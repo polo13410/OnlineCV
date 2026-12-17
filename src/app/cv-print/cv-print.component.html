@@ -1,0 +1,74 @@
+@if (ready()) {
+  <article class="cv" data-cv-ready>
+    <header>
+      <h1>{{ data.header.name }} {{ data.header.surname.toUpperCase() }}</h1>
+      <p class="title">{{ data.header.title }}</p>
+      <p class="contact">
+        <a [href]="'mailto:' + data.header.mail">{{ data.header.mail }}</a>
+        <span>{{ data.header.phone }}</span>
+        <a href="https://paulpera.ch">paulpera.ch</a>
+      </p>
+    </header>
+
+    <ng-template #entry let-e let-org="org">
+      <div class="entry">
+        <div class="entry-head">
+          <h3>{{ e.title }} · {{ org }}</h3>
+          <span class="period">{{ period(e.dateFrom, e.dateTo) }}</span>
+        </div>
+        <p class="where">{{ e.location }}</p>
+        <ul>
+          @for (line of e.descriptions; track $index) { <li>{{ line }}</li> }
+        </ul>
+      </div>
+    </ng-template>
+
+    <section>
+      <h2>{{ 'PRINT.PROFILE' | translate }}</h2>
+      <p>{{ data.profile }}</p>
+    </section>
+
+    <section>
+      <h2>{{ 'NAV.MENU_TITLE.EXPERIENCES' | translate }}</h2>
+      @for (exp of data.experiences?.pro ?? []; track exp.id) {
+        <ng-container *ngTemplateOutlet="entry; context: { $implicit: exp, org: exp.company }" />
+      }
+    </section>
+
+    <section>
+      <h2>{{ 'EXPERIENCES.INTERNSHIPS' | translate }}</h2>
+      @for (exp of data.experiences?.stage ?? []; track exp.id) {
+        <ng-container *ngTemplateOutlet="entry; context: { $implicit: exp, org: exp.company }" />
+      }
+    </section>
+
+    <section>
+      <h2>{{ 'NAV.MENU_TITLE.EDUCATION' | translate }}</h2>
+      @for (edu of data.educations ?? []; track edu.id) {
+        <ng-container *ngTemplateOutlet="entry; context: { $implicit: edu, org: edu.school }" />
+      }
+    </section>
+
+    <section>
+      <h2>{{ 'NAV.MENU_TITLE.SKILLS' | translate }}</h2>
+      <div class="skills">
+        @for (cat of categories; track cat.id) {
+          <div class="skill-cat">
+            <h3>{{ 'SKILLS.CATEGORY.' + cat.id | translate }}</h3>
+            <ul>
+              @for (id of cat.skills; track id) {
+                <li>{{ skill(id) }} <span class="level">· {{ 'SKILLS.LEVEL.' + level(id) | translate }}</span></li>
+              }
+            </ul>
+          </div>
+        }
+        <div class="skill-cat">
+          <h3>{{ 'SKILLS.SOFT' | translate }}</h3>
+          <ul>
+            @for (soft of data.softskills; track soft) { <li>{{ soft }}</li> }
+          </ul>
+        </div>
+      </div>
+    </section>
+  </article>
+}
