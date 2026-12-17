@@ -1,0 +1,45 @@
+// Printed on A4 by scripts/build-pdf.mjs (margins set there). Light tokens only: the theme service never runs here.
+:host {
+  display: block;
+  background: #fff;
+  color: var(--color-text-primary);
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+
+.cv { max-width: 180mm; margin: 0 auto; }
+
+header {
+  border-bottom: 2px solid var(--color-accent-primary);
+  padding-bottom: 3mm;
+  margin-bottom: 4mm;
+}
+
+h1 { font-size: 20pt; margin: 0; letter-spacing: 0.02em; }
+.title { font-size: 11pt; color: var(--color-accent-primary); font-weight: 600; margin: 1mm 0; }
+.contact { display: flex; gap: 6mm; margin: 0; color: var(--color-text-secondary); }
+
+h2 {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1mm;
+  margin: 4mm 0 2mm;
+}
+
+h3 { font-size: 10pt; margin: 0; }
+p { margin: 0 0 2mm; }
+ul { margin: 0.5mm 0 0; padding-left: 4.5mm; }
+li { margin-bottom: 0.5mm; }
+
+.entry { margin-bottom: 3mm; break-inside: avoid; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.period { white-space: nowrap; color: var(--color-text-secondary); font-weight: 500; }
+.where { color: var(--color-text-secondary); font-size: 8.5pt; margin: 0; }
+
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; }
+.skill-cat { break-inside: avoid; }
+.skill-cat ul { list-style: none; padding: 0; }
+.level { color: var(--color-text-secondary); font-size: 8.5pt; }
