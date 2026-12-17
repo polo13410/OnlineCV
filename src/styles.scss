@@ -181,3 +181,6 @@ body.custom-cursor-active * { cursor: none !important; }
   animation: cursorBlink 1s step-end infinite;
   &.hidden { display: none; }
 }
+
+// CV print view (scripts/build-pdf.mjs): the tinted page background would show below the content on the last PDF page
+html:has(app-cv-print), html:has(app-cv-print) body { background: #fff; }
