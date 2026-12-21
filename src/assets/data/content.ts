@@ -98,6 +98,22 @@ export const content: CVDataContent[] = [
     ],
     projects: [
       {
+        name: 'Diététique Center',
+        id: 'dietetique-center',
+        kind: 'github',
+        icon: 'assets/pictures/projects/dietetique-center.svg',
+        dateFrom: '2026-12-04',
+        updatedAt: '2026-12-17',
+        status: 'released',
+        summary:
+          'Mission pour une diététicienne : migration du DNS et du site web, puis refonte et modernisation du site vitrine, en HTML/CSS sans JavaScript ni cookie, avec CSP stricte et contrastes WCAG AA.',
+        skills: ['htmlcss', 'netlify', 'testing'],
+        links: [
+          { type: 'live', url: 'https://www.dietetiquecenter.fr' },
+          { type: 'repo', url: 'https://github.com/polo13410/dietetique-center' },
+        ],
+      },
+      {
         name: 'Uberewind',
         id: 'uberewind',
         kind: 'github',
@@ -478,6 +494,22 @@ export const content: CVDataContent[] = [
       },
     ],
     projects: [
+      {
+        name: 'Diététique Center',
+        id: 'dietetique-center',
+        kind: 'github',
+        icon: 'assets/pictures/projects/dietetique-center.svg',
+        dateFrom: '2026-12-04',
+        updatedAt: '2026-12-17',
+        status: 'released',
+        summary:
+          'Mission for a dietitian: DNS and website migration, then a redesign and modernisation of her showcase site, in HTML/CSS with no JavaScript or cookies, a strict CSP and WCAG AA contrast.',
+        skills: ['htmlcss', 'netlify', 'testing'],
+        links: [
+          { type: 'live', url: 'https://www.dietetiquecenter.fr' },
+          { type: 'repo', url: 'https://github.com/polo13410/dietetique-center' },
+        ],
+      },
       {
         name: 'Uberewind',
         id: 'uberewind',
