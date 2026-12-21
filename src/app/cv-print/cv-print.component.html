@@ -43,6 +43,20 @@
     </section>
 
     <section>
+      <h2>{{ 'NAV.MENU_TITLE.PROJECTS' | translate }}</h2>
+      @for (p of data.projects ?? []; track p.id) {
+        <div class="entry">
+          <div class="entry-head">
+            <h3>{{ p.name }}</h3>
+            <span class="period">{{ period(p.dateFrom, p.dateTo) }}</span>
+          </div>
+          @if (mainLink(p); as url) { <p class="where"><a [href]="url">{{ url.replace('https://', '') }}</a></p> }
+          <p>{{ p.summary }}</p>
+        </div>
+      }
+    </section>
+
+    <section>
       <h2>{{ 'NAV.MENU_TITLE.EDUCATION' | translate }}</h2>
       @for (edu of data.educations ?? []; track edu.id) {
         <ng-container *ngTemplateOutlet="entry; context: { $implicit: edu, org: edu.school }" />

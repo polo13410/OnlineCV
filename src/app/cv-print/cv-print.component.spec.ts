@@ -29,6 +29,8 @@ describe('CvPrintComponent', () => {
       const text = el.textContent ?? '';
       expect(text).toContain(data.profile);
       for (const e of [...data.experiences!.pro, ...data.experiences!.stage]) expect(text).toContain(e.company);
+      for (const p of data.projects!) expect(text).toContain(p.name);
+      expect(text).toContain('uberewind.netlify.app');
       for (const e of data.educations!) expect(text).toContain(e.school);
       for (const s of data.softskills) expect(text).toContain(s);
       expect(text).toContain(lang === 'fr' ? 'oct. 2024 → nov. 2026' : 'Oct 2024 → Nov 2026');
