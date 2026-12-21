@@ -3,7 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { content } from 'src/assets/data/content';
-import { CVDataContent } from 'src/assets/data/contentInterface';
+import { CVDataContent, Project } from 'src/assets/data/contentInterface';
 import { SKILL_CATEGORIES, SkillId, SKILLS } from 'src/assets/data/skills';
 import { SupportedLanguage } from '../services/language.service';
 import { skillLabel } from '../services/skills.service';
@@ -53,6 +53,11 @@ export class CvPrintComponent implements OnInit {
 
   skill(id: SkillId): string {
     return skillLabel(id, this.lang);
+  }
+
+  /** Live site first, else the repo or download page. */
+  mainLink(p: Project): string | undefined {
+    return (p.links.find(l => l.type === 'live') ?? p.links[0])?.url;
   }
 
   level(id: SkillId): string {

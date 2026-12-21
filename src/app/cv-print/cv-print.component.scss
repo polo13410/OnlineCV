@@ -27,6 +27,7 @@ h2 {
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 1mm;
   margin: 4mm 0 2mm;
+  break-after: avoid; // never leave a section title alone at the bottom of a page
 }
 
 h3 { font-size: 10pt; margin: 0; }
